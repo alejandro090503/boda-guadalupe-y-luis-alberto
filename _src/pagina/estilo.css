@@ -1,0 +1,215 @@
+/* El cielo de su noche · papel azul marino estampado en foil de plata + grabados de atlas (Bode, 1801) */
+:root{
+  --noche:#0A1B46; --honda:#071334; --azul:#0042A9; --azul-luz:#7FA3EA;
+  --plata:#C6CEDB; --luz:#F5F8FD; --texto:#E7ECF6;
+  --foil:linear-gradient(103deg,#CBD3E0 0%,#F1F4FA 22%,#FFFFFF 40%,#C6CFDD 56%,#FFFFFF 76%,#CDD5E2 100%);
+  --cap:'Cinzel',serif; --pluma:'Great Vibes',cursive; --libro:'Cormorant Garamond',serif; --dato:'Jost',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--noche);-webkit-text-size-adjust:100%}
+body{background:var(--noche);color:var(--texto);font-family:var(--dato);font-weight:500;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video,canvas,svg{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+#main-content{position:relative;overflow:clip;padding-bottom:0}
+/* el papel del sobre continúa por toda la invitación */
+.papel{position:absolute;inset:0;z-index:0;pointer-events:none;background:url(arte/constelaciones.webp) center top/min(760px,190vw) auto repeat;opacity:.36}
+section,footer{position:relative;z-index:1}
+.s{padding:84px 26px;max-width:500px;margin:0 auto;text-align:center}
+.lam{position:absolute;height:auto;pointer-events:none;user-select:none;max-width:none;z-index:-1}
+
+/* rótulos como en la lámina: mayúsculas romanas y letra de pluma */
+.k{font-family:var(--cap);font-weight:600;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--plata);margin-right:-.3em}
+.t{font-family:var(--pluma);font-weight:400;font-size:clamp(46px,13.4vw,58px);line-height:1.12;color:var(--luz);margin-top:10px}
+.marco .t{font-size:clamp(38px,10.8vw,48px);white-space:nowrap}
+.cap{font-family:var(--cap);font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+.foil{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.p{font-family:var(--libro);font-weight:600;font-size:21px;line-height:1.45;color:var(--texto);max-width:340px;margin:18px auto 0}
+.estrella{display:block;width:92px;height:9px;margin:26px auto;background:linear-gradient(90deg,transparent,var(--plata),transparent) center/100% 1px no-repeat;position:relative}
+.estrella::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;background:url(assets/flare-plata-mini.webp) center/contain no-repeat}
+
+/* marco graduado: el borde de una lámina de atlas */
+.marco{position:relative;padding:44px 24px 40px;background:linear-gradient(180deg,rgba(7,19,52,.90),rgba(9,25,66,.94));
+  box-shadow:0 0 0 1px rgba(214,222,236,.75),0 0 0 9px rgba(7,19,52,.94),0 0 0 10px rgba(214,222,236,.42),0 34px 60px -26px rgba(2,8,28,.9)}
+.marco::before{content:"";position:absolute;inset:-6px;pointer-events:none;opacity:.62;
+  background:repeating-linear-gradient(90deg,#D6DEEC 0 16px,transparent 16px 32px) top/100% 2.5px no-repeat,repeating-linear-gradient(90deg,#D6DEEC 0 16px,transparent 16px 32px) bottom/100% 2.5px no-repeat,
+    repeating-linear-gradient(0deg,#D6DEEC 0 16px,transparent 16px 32px) left/2.5px 100% no-repeat,repeating-linear-gradient(0deg,#D6DEEC 0 16px,transparent 16px 32px) right/2.5px 100% no-repeat}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;margin-top:24px;text-decoration:none;cursor:pointer;border:0;
+  font-family:var(--dato);font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;line-height:1.3;color:#0A1B46;background:var(--foil);background-size:220% 100%;background-position:0 0;
+  transition:background-position .9s ease,transform .25s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background-position:100% 0}}
+.btn.linea{color:var(--luz);background:rgba(7,19,52,.7);box-shadow:inset 0 0 0 1px rgba(214,222,236,.75)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--azul-luz);outline-offset:4px}
+
+/* aparición */
+.r{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.r.ya{opacity:1;transform:none}
+.r.d1{transition-delay:.14s}.r.d2{transition-delay:.28s}.r.d3{transition-delay:.42s}
+
+/* ── sobre ── */
+#sobre{position:fixed;inset:0;z-index:10000;background:var(--honda);cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#sobre img,#sobre video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sobre video{opacity:0}
+#sobre.abre video{opacity:1}
+#sobre .toca{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom));text-align:center;font-family:var(--cap);font-weight:600;font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:var(--luz);text-shadow:0 0 14px #071334,0 0 6px #071334,0 0 24px #071334;transition:opacity .4s;animation:late 2.8s ease-in-out infinite}
+#sobre.abre .toca{opacity:0;animation:none}
+@keyframes late{50%{opacity:.55}}
+#blanco{position:fixed;inset:0;z-index:10001;background:#fff;opacity:0;pointer-events:none;transition:opacity 1.6s ease}
+
+/* ── portada ── */
+#hero{height:100svh;min-height:660px;max-height:980px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 18px calc(92px + env(safe-area-inset-bottom));overflow:hidden}
+#hero .foto{position:absolute;left:0;right:0;top:0;height:69%;overflow:hidden;z-index:-1;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 56%,rgba(0,0,0,.72) 72%,rgba(0,0,0,.26) 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 56%,rgba(0,0,0,.72) 72%,rgba(0,0,0,.26) 88%,transparent 100%)}
+#hero .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:deriva 22s ease-in-out infinite alternate;transform-origin:52% 40%}
+@keyframes deriva{from{transform:scale(1.01)}to{transform:scale(1.07) translate(-.8%,-1%)}}
+#hero h1{font-family:var(--cap);font-weight:600;font-size:clamp(33px,9.7vw,46px);line-height:1.14;letter-spacing:.055em;text-transform:uppercase;margin-top:12px;filter:drop-shadow(0 2px 10px rgba(5,14,42,.9))}
+#hero h1 span{display:block}
+#hero h1 i{display:block;font-family:var(--pluma);font-style:normal;font-weight:400;font-size:.98em;line-height:.9;letter-spacing:0;text-transform:none;margin:2px 0}
+#hero .k{text-shadow:0 1px 12px #071334}
+#hero .fecha{font-family:var(--cap);font-weight:600;font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:var(--luz);margin-top:-46px;position:relative;z-index:4}
+#hero .ciudad{font-size:16px;letter-spacing:.06em;color:var(--texto);margin-top:4px;position:relative;z-index:4}
+
+/* horizonte de luz + polvo de estrellas (aprobado, en plata) */
+.hz{position:relative;width:min(340px,88vw);height:118px;margin:20px auto 0;pointer-events:none}
+.hz b{position:absolute;left:10%;right:10%;top:0;height:1.5px;background:linear-gradient(90deg,transparent,#9AA5B8 22%,#fff 50%,#9AA5B8 78%,transparent);box-shadow:0 0 18px 3px rgba(206,216,234,.45)}
+.hz i{position:absolute;left:50%;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;background:url(assets/flare-plata.webp) center/contain no-repeat;mix-blend-mode:screen;animation:fl 7s ease-in-out infinite}
+@keyframes fl{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:.7;transform:scale(1.05)}}
+.hz canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(62% 90% at 50% 0,#000 25%,transparent 100%);mask-image:radial-gradient(62% 90% at 50% 0,#000 25%,transparent 100%)}
+
+/* ── invitación + triángulo de verano ── */
+#invite{padding-top:58px;padding-bottom:40px}
+#invite .dia{font-family:var(--cap);font-weight:600;font-size:19px;line-height:1.5;letter-spacing:.06em;color:var(--luz);margin-top:26px}
+.tri{position:relative;width:calc(100% + 52px);margin:34px -26px 0;aspect-ratio:800/1110}
+.tri img{position:absolute;inset:0;width:100%;height:100%}
+.tri svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tri path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 5px rgba(190,212,255,.95))}
+.tri.ya path{transition:stroke-dashoffset 1.9s cubic-bezier(.5,.05,.3,1);stroke-dashoffset:0}
+.tri.ya path:nth-of-type(2){transition-delay:1.7s}.tri.ya path:nth-of-type(3){transition-delay:3.4s}
+.tri u{position:absolute;width:78px;height:78px;margin:-39px 0 0 -39px;background:url(assets/flare-plata.webp) center/contain no-repeat;opacity:0;transform:scale(.4);transition:opacity 1s,transform 1.3s;text-decoration:none}
+.tri.ya u{opacity:1;transform:none}.tri.ya u:nth-of-type(2){transition-delay:1.7s}.tri.ya u:nth-of-type(3){transition-delay:3.4s}
+.tri em{position:absolute;font-family:var(--cap);font-style:normal;font-weight:700;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 0 8px #071334,0 0 14px #071334,0 0 4px #071334}
+#invite .p.pie{margin-top:4px;max-width:330px}
+
+/* ── cuenta regresiva (plantilla 98) ── */
+.anillos{display:grid;grid-template-columns:1fr 1fr;gap:26px 12px;margin:30px auto 0;max-width:308px}
+.an{position:relative;width:132px;height:132px;margin:0 auto}
+.an svg{width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
+.an .g{fill:none;stroke:rgba(214,222,236,.5);stroke-width:5;stroke-dasharray:.9 4.33}
+.an .c{fill:none;stroke:rgba(214,222,236,.26);stroke-width:1}
+.an .a{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.3,.8,.3,1);filter:drop-shadow(0 0 4px rgba(150,186,255,.9))}
+.an .e{position:absolute;inset:0;transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+.an .e::after{content:"";position:absolute;left:50%;top:1px;width:30px;height:30px;margin:-7px 0 0 -15px;background:url(assets/flare-plata-mini.webp) center/contain no-repeat}
+.an div.n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.an strong{font-family:var(--cap);font-weight:600;font-size:40px;line-height:1;color:#fff;font-variant-numeric:lining-nums tabular-nums}
+.an small{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--plata);margin-top:7px}
+#countdown .frase{font-family:var(--libro);font-style:italic;font-weight:600;font-size:21px;line-height:1.4;margin-top:30px;padding-top:22px;background:linear-gradient(90deg,transparent,rgba(214,222,236,.6),transparent) top/100% 1px no-repeat}
+
+/* ── celebración ── */
+#location{padding-top:64px}
+#location .lam{width:124%;left:-12%;top:148px;opacity:.9}
+#location .marco{margin-top:clamp(236px,68vw,330px);padding:14px 22px}
+.sede{padding:32px 0 34px}
+.sede+.sede{background:repeating-linear-gradient(90deg,rgba(214,222,236,.7) 0 6px,transparent 6px 12px) top/100% 1px no-repeat}
+.sede h3{font-family:var(--cap);font-weight:600;font-size:27px;line-height:1.25;letter-spacing:.03em;color:#fff;margin-top:12px}
+.sede .hora{font-family:var(--cap);font-weight:600;font-size:36px;line-height:1.1;color:#fff;margin-top:12px}
+.sede .hora small{font-size:.5em;letter-spacing:.1em}
+.sede .dir{font-size:17px;line-height:1.55;margin:12px auto 0;max-width:290px}
+
+/* ── itinerario (plantilla 73) ── */
+.it{position:relative;max-width:320px;margin:44px auto 0;text-align:left}
+.it .v{position:absolute;left:112px;top:12px;bottom:40px;width:1px;background:rgba(214,222,236,.3)}
+.it .v i{position:absolute;left:-.75px;top:0;width:2.5px;height:100%;background:linear-gradient(180deg,rgba(255,255,255,.2),#fff);transform:scaleY(var(--av,0));transform-origin:top;box-shadow:0 0 10px rgba(160,192,255,.7)}
+.it li{list-style:none;display:grid;grid-template-columns:78px 68px 1fr;align-items:center;min-height:108px}
+.it li>img{width:70px;height:70px;object-fit:contain;margin:0 auto}
+.salon{width:min(300px,80vw);height:auto;margin:18px auto -4px}
+.it svg{width:58px;height:58px;margin:0 auto;fill:none;stroke:#E9EEF8;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.it b{width:9px;height:9px;border-radius:50%;background:var(--plata);margin:0 auto;box-shadow:0 0 0 5px var(--noche),0 0 0 6px rgba(214,222,236,.55);position:relative;transition:background .5s}
+.it b::after{content:"";position:absolute;inset:-21px;background:url(assets/flare-plata-mini.webp) center/contain no-repeat;opacity:0;transform:scale(.4);transition:opacity .7s,transform .7s}
+.it li.on b{background:#fff}.it li.on b::after{opacity:1;transform:none}
+.it h3{font-family:var(--libro);font-weight:700;font-size:24px;line-height:1.2;color:#fff}
+.it p{font-family:var(--cap);font-weight:600;font-size:23px;line-height:1.2;color:var(--luz);margin-top:5px}
+.it p small{font-size:.66em}
+.p,.nota,.sede .dir,.caja,.frase,.marco p{text-wrap:balance}
+.nota{font-size:16px;color:var(--plata);max-width:300px;margin:14px auto 0}
+
+/* ── familias y padrinos (plantilla 73) ── */
+.pareja{margin-top:38px}
+.rol{font-family:var(--cap);font-weight:600;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--plata);margin-right:-.2em}
+.nom{font-family:var(--libro);font-weight:600;font-size:29px;line-height:1.22;color:#fff;margin-top:12px}
+.nom i{display:block;font-family:var(--pluma);font-style:normal;font-weight:400;font-size:28px;line-height:1.15;color:var(--plata)}
+#padrinos{padding-top:10px}
+#padrinos .marco{margin-top:36px;padding:34px 20px 36px}
+
+/* ── compartir tu cariño ── */
+#gifts{padding-top:30px}
+#gifts .lira{width:min(330px,84vw);height:auto;margin:0 auto -6px}
+#gifts .amz{height:30px;width:auto;margin:30px auto 0;filter:brightness(0) invert(1)}
+
+/* ── dress code (plantilla 98) ── */
+#dresscode .marco{padding:46px 22px 34px}
+#dresscode .f{font-family:var(--cap);font-weight:600;font-size:21px;letter-spacing:.3em;margin:14px -.3em 0 0;text-transform:uppercase;color:#fff}
+.barra{display:flex;height:4px;margin:24px 0 26px}
+.barra i{flex:1}
+.bolas{display:flex;justify-content:center;gap:24px;margin-top:20px}
+.bolas span{font-size:16px;font-weight:500;line-height:1.3;width:76px}
+.bolas i{display:block;width:62px;height:62px;border-radius:50%;margin:0 auto 10px;box-shadow:0 0 0 1px rgba(214,222,236,.85),0 0 0 6px rgba(7,19,52,.9),0 0 0 7px rgba(214,222,236,.4),inset -8px -10px 18px rgba(0,0,0,.22),inset 6px 8px 14px rgba(255,255,255,.28)}
+.caja{position:relative;margin-top:36px;padding:26px 18px 22px;box-shadow:inset 0 0 0 1px rgba(214,222,236,.6);font-family:var(--libro);font-weight:700;font-size:22px;line-height:1.35;color:#fff}
+.caja::before{content:"×";position:absolute;left:50%;top:-15px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:#0A1B46;box-shadow:0 0 0 1px rgba(214,222,236,.85);font:500 21px/28px var(--dato)}
+
+/* ── galería: rueda 3D (plantilla 183) ── */
+#gallery{padding:70px 0 64px;text-align:center}
+#gallery .c2-g-wrap{background:none;margin-top:24px}
+#gallery .c2-g-face{padding:5px;border-radius:0;background:linear-gradient(140deg,#8E98A9,#F4F7FC 24%,#A5AFBF 48%,#fff 72%,#8E98A9)}
+#gallery .c2-g-face::after{inset:5px;border-radius:0}#gallery .c2-g-face img{border-radius:0;background:#0A1B46}
+#gallery .c2-g-refl,#gallery .c2-g-veil{display:none}
+#gallery .c2-g-stage{height:276px!important}
+#gallery .c2-g-hint{color:var(--texto);margin-top:8px}
+
+/* ── álbum ── */
+.qr{position:relative;width:236px;margin:42px auto 8px;padding:14px}
+.qr img{width:100%;height:auto}
+.bloq .qr img{filter:blur(6px);opacity:.75}
+.bloq .btn{display:none}
+
+/* ── confirmación ── */
+#rsvp .c2-rs-card{max-width:none;margin-top:40px;border-radius:0;border:0;padding:44px 20px 32px;background:linear-gradient(180deg,rgba(7,19,52,.92),rgba(9,25,66,.95))}
+#rsvp .c2-rs-card::after{display:none}
+#rsvp .c2-rs-box,#rsvp .c2-rs-tbtn,#rsvp .c2-rs-input,#rsvp .c2-rs-gracias{border-radius:0}
+#rsvp .c2-rs-btn{border-radius:0;background:var(--foil);background-size:220% 100%;color:#0A1B46;animation:none}
+#rsvp .c2-rs-name,#rsvp .c2-rs-gracias-title{font-family:var(--libro);font-size:33px}
+#rsvp .c2-rs-box-num{font-family:var(--cap)}
+#rsvp #c2-rs-feedback.err{color:var(--texto);font-weight:500}
+
+/* ── cierre: el cielo real de esa noche, girando ── */
+#fin{overflow:hidden;text-align:center;padding:100px 0 calc(110px + env(safe-area-inset-bottom));min-height:760px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#fin .giro{position:absolute;left:50%;top:50%;width:700px;height:700px;margin:-380px 0 0 -350px;animation:cielo 420s linear infinite;z-index:-2}
+#fin .giro img{width:100%;height:100%}
+@keyframes cielo{to{transform:rotate(-360deg)}}
+#fin::before{content:"";position:absolute;left:50%;top:50%;width:520px;height:420px;margin:-236px 0 0 -260px;background:radial-gradient(closest-side,rgba(10,27,70,1) 46%,rgba(10,27,70,.8) 66%,rgba(10,27,70,0));z-index:-1}
+#fin .n{font-family:var(--cap);font-weight:600;font-size:clamp(27px,7.8vw,34px);line-height:1.25;letter-spacing:.05em;text-transform:uppercase;margin-top:12px}
+#fin .p{margin-top:12px}
+#fin .cred{position:absolute;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));font-size:14px;font-weight:500;color:var(--texto);text-decoration:none}
+
+/* ── menú y vinilo ── */
+#navBtn{position:fixed;z-index:8900;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);height:46px;padding:0 22px;display:flex;align-items:center;gap:11px;cursor:pointer;border:0;
+  background:rgba(8,21,57,.9);box-shadow:0 0 0 1px rgba(214,222,236,.7),0 8px 22px rgba(2,8,28,.5);font-family:var(--dato);font-weight:600;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .8s;-webkit-tap-highlight-color:transparent}
+#navBtn i{display:block;width:17px;height:9px;border-top:1.3px solid #fff;border-bottom:1.3px solid #fff}
+.lista #navBtn,.lista #c2-music-btn{opacity:1}
+#c2-music-btn{opacity:0;transition:opacity .8s,transform .35s}
+#menu{position:fixed;inset:0;z-index:9600;background:linear-gradient(rgba(10,27,70,.74),rgba(10,27,70,.74)),var(--noche) url(arte/constelaciones.webp) center top/760px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s;overflow:auto;padding:60px 20px}
+#menu.on{opacity:1;visibility:visible;transition:opacity .45s}
+#menu a{font-family:var(--cap);font-weight:600;font-size:18px;letter-spacing:.07em;color:#fff;text-decoration:none;padding:9px 16px;text-shadow:0 0 10px #0A1B46,0 0 5px #0A1B46}
+#menu button{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));width:46px;height:46px;border:0;background:none;font:400 36px/46px var(--dato);color:#fff;cursor:pointer}
+
+@media(min-width:760px){
+  #hero .foto{height:74%}#hero .foto img{object-fit:contain;object-position:50% 0;animation:none}
+  #hero .foto{-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%),linear-gradient(90deg,transparent 50%,transparent 50%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
+  #hero .foto{left:50%;right:auto;width:540px;margin-left:-270px;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 100%)}
+  #hero .foto img{object-fit:cover}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1;transform:none}.tri path{stroke-dashoffset:0}.tri u{opacity:1;transform:none}}
+
+@media(min-width:760px){#hero .foto{-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 100%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 58%,transparent 100%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}}

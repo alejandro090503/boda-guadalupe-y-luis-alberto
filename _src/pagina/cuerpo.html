@@ -1,0 +1,149 @@
+<div id="sobre" role="button" tabindex="0" aria-label="Toca para abrir tu invitación">
+  <img src="arte/sobre.jpg" alt="Sobre azul marino con constelaciones de plata y sello L&amp;G">
+  <video id="sobreVid" src="arte/sobre.mp4" muted playsinline webkit-playsinline preload="auto"></video>
+  <span class="toca">Toca para abrir</span>
+</div>
+<div id="blanco"></div>
+
+<audio id="bgMusic" loop preload="none"><source src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/boda-guadalupe-luis/cancion.mp3" type="audio/mpeg"></audio>
+{{VINILO}}
+<button id="navBtn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menú</button>
+<nav id="menu" aria-label="Secciones de la invitación">
+  <button type="button" aria-label="Cerrar el menú">×</button>
+  <a href="#invite">Nuestra boda</a><a href="#countdown">Cuenta regresiva</a><a href="#location">La celebración</a><a href="#itinerary">Itinerario</a><a href="#family">Nuestras familias</a><a href="#gifts">Compartir tu cariño</a><a href="#dresscode">Código de vestimenta</a><a href="#gallery">Galería</a><a href="#album">Álbum de fotos</a><a href="#weather">El clima</a><a href="#rsvp">Confirmar asistencia</a>
+</nav>
+
+<main id="main-content">
+<div class="papel" aria-hidden="true"></div>
+
+<section id="hero">
+  <div class="foto"><img src="arte/portada.jpg" alt="Guadalupe y Luis Alberto" width="1080" height="1459" fetchpriority="high"></div>
+  <p class="k">Nos casamos</p>
+  <h1><span class="foil">Guadalupe</span><i class="foil">&amp;</i><span class="foil">Luis Alberto</span></h1>
+  <div class="hz" aria-hidden="true"><canvas></canvas><b></b><i></i></div>
+  <p class="fecha">7 de agosto de 2027</p>
+  <p class="ciudad">Ciudad de México</p>
+</section>
+
+<section id="invite" class="s">
+  <p class="k r">Con la gracia de Dios</p>
+  <h2 class="t r d1">los invitamos<br>a nuestra boda</h2>
+  <p class="dia r d2">Sábado, 7 de agosto de 2027</p>
+  <div class="tri" id="tri" role="img" aria-label="Grabado antiguo del cielo con las estrellas Vega, Altair y Deneb unidas por una línea de luz">
+    <img src="arte/triangulo.webp" alt="" width="800" height="1110" decoding="async">
+    <svg viewBox="0 0 620 860" aria-hidden="true"><path pathLength="1" d="M510 247 L175 788"/><path pathLength="1" d="M175 788 L72 87"/><path pathLength="1" d="M72 87 L510 247"/></svg>
+    <u style="left:82.26%;top:28.72%"></u><u style="left:28.23%;top:91.63%"></u><u style="left:11.61%;top:10.12%"></u>
+    <em style="left:72%;top:21.6%">Vega</em><em style="left:34%;top:91%">Altair</em><em style="left:16.4%;top:6.4%">Deneb</em>
+  </div>
+  <p class="p pie r">Así brillará el cielo de agosto esa noche: Vega, Altair y Deneb sobre nosotros.</p>
+</section>
+
+<section id="countdown" class="s">
+  <div class="marco r">
+    <p class="k">El gran día llega en</p>
+    <h2 class="t">Cuenta Regresiva</h2>
+    <div class="anillos">{{ANILLOS}}</div>
+    <p class="frase">Cada segundo más cerca de este día especial</p>
+    <a class="btn linea" id="calBtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda+de+Guadalupe+%26+Luis+Alberto&amp;dates=20270807T200000/20270808T020000&amp;ctz=America/Mexico_City&amp;details=Recepci%C3%B3n+8:00+PM+-+Sal%C3%B3n+Princess&amp;location=Sal%C3%B3n+Princess,+Ermita+Iztapalapa+1878,+Iztapalapa,+CDMX">Agendar la fecha</a>
+  </div>
+</section>
+
+<section id="location" class="s">
+  <img class="lam" src="arte/cisne.webp" alt="" width="860" height="628" decoding="async">
+  <p class="k r">¿Dónde y cuándo?</p>
+  <h2 class="t r d1">La Celebración</h2>
+  <div class="marco r">
+    <div class="sede">
+      <p class="k">Ceremonia religiosa</p>
+      <h3>Por confirmar</h3>
+      <p class="dir">Muy pronto compartiremos el lugar y la hora.</p>
+    </div>
+    <div class="sede">
+      <p class="k">Recepción</p>
+      {{SALON}}<h3>Salón Princess</h3>
+      <p class="hora">8:00 <small>pm</small></p>
+      <p class="dir">Ermita Iztapalapa 1878, 2da. Ampliación San Miguel, Iztapalapa, 09360, Ciudad de México</p>
+      <a class="btn" href="https://maps.app.goo.gl/xDDe6dayfJBSWMhj6" target="_blank" rel="noopener">Ver en Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<section id="itinerary" class="s">
+  <p class="k r">Nuestro gran día</p>
+  <h2 class="t r d1">Itinerario</h2>
+  <ol class="it" id="it">
+    <span class="v" aria-hidden="true"><i></i></span>
+    {{ITINERARIO}}
+  </ol>
+  <p class="nota r">Los demás horarios se compartirán muy pronto.</p>
+</section>
+
+<section id="family" class="s">
+  <p class="k r">Con la bendición y el amor</p>
+  <h2 class="t r d1">de nuestros padres</h2>
+  <div class="pareja r"><p class="rol">Padres de la novia</p><p class="nom">José Solano Lagunas<i>&amp;</i>Alejandra Torres Sanchez</p></div>
+  <span class="estrella r" aria-hidden="true"></span>
+  <div class="pareja r" style="margin-top:0"><p class="rol">Padres del novio</p><p class="nom">Luis Alberto Flores García<i>&amp;</i>Lilia Olvera Cruz</p></div>
+</section>
+
+<section id="padrinos" class="s">
+  <p class="p r">Porque son parte de nuestras vidas, es nuestro deseo que compartan con nosotros este día tan especial.</p>
+  <div class="marco r">
+    <h2 class="t" style="margin-top:0">Nuestros Padrinos</h2>
+    <p class="rol" style="margin-top:24px">Padrinos de Velación</p>
+    <p class="nom" style="font-style:italic;font-size:25px">Por confirmar</p>
+  </div>
+</section>
+
+<section id="gifts" class="s">
+  <img class="lira r" src="arte/lira.webp" alt="Grabado antiguo de la constelación de la Lira" width="660" height="777" decoding="async">
+  <p class="k r">Detalles con amor</p>
+  <h2 class="t r">Compartir tu cariño</h2>
+  <p class="p r">Tu presencia es todo lo que necesitamos. Si además deseas compartirnos tu cariño con un detalle, preparamos una mesa de regalos para ti.</p>
+  <img class="amz r" src="arte/amazon.png" alt="Amazon" decoding="async">
+  <a class="btn r" href="https://www.amazon.com.mx/wedding/guest-view/1IP5IHIEZ2BFK" target="_blank" rel="noopener">Ver mesa de regalos</a>
+</section>
+
+<section id="dresscode" class="s">
+  <div class="marco r">
+    <p class="k">Etiqueta</p>
+    <h2 class="t">Dress Code</h2>
+    <p class="f">Formal</p>
+    <div class="barra" aria-hidden="true"><i style="background:#0042A9"></i><i style="background:#C0C0C0"></i></div>
+    <p>Para seguir la dinámica de color les sugerimos un detalle pequeño en color azul o plata.</p>
+    <p class="k" style="margin-top:30px">Colores a evitar</p>
+    <div class="bolas"><span><i style="background:#FFFFFF"></i>Blanco</span><span><i style="background:#B51A00"></i>Rojo</span><span><i style="background:#0042A9"></i>Azul rey</span></div>
+    <p class="caja">El blanco es únicamente para la novia.</p>
+  </div>
+</section>
+
+{{GALERIA}}
+
+<section id="album" class="s">
+  <p class="k r">Captura cada momento</p>
+  <h2 class="t r d1">Álbum de fotos</h2>
+  <p class="p r">Ayúdanos a guardar la noche: sube aquí las fotos que tomes durante el evento.</p>
+  <div id="albumCaja" data-fecha="2027-08-07">
+    <div class="qr marco r"><img src="qr-album.png" alt="Código QR del álbum de fotos" width="560" height="560" decoding="async"></div>
+    <a href="/album" class="btn">Subir mis fotos</a>
+    <p class="nota" style="margin-top:26px" id="albumNota">El álbum se abre el día de la boda. Regresa aquí y comparte tus fotos.</p>
+  </div>
+</section>
+
+<section id="weather" class="s" style="padding-top:20px;padding-bottom:60px">
+  <p class="k r">Toma tus precauciones</p>
+  <h2 class="t r d1">El Clima</h2>
+  <p class="p r">Agosto es temporada de lluvias en la Ciudad de México y la noche refresca. Te recomendamos traer paraguas y un saco o chal elegante.</p>
+  <a class="btn linea r" href="https://www.google.com/search?q=clima+Ciudad+de+M%C3%A9xico+7+agosto+2027" target="_blank" rel="noopener">Consultar el pronóstico</a>
+</section>
+
+{{RSVP}}
+
+<footer id="fin">
+  <div class="giro" aria-hidden="true"><img src="arte/cielo.webp" alt="" width="1200" height="1200" decoding="async"></div>
+  <p class="k">El cielo de nuestra noche</p>
+  <p class="n foil">Guadalupe<br>&amp; Luis Alberto</p>
+  <p class="p">7 de agosto de 2027<br>Ciudad de México</p>
+  <a class="cred" href="https://www.instagram.com/elysium.invitaciones/" target="_blank" rel="noopener">Diseño por @elysium.invitaciones</a>
+</footer>
+</main>
